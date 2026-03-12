@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>心经念珠</title>
+    <meta name="description" content="极简机械表 date window 风格的心经念珠，每秒轮转一字。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: oklch(0.962 0.016 85);
+        --paper: oklch(0.985 0.01 95);
+        --paper-shadow: oklch(0.91 0.018 80);
+        --brass-hi: oklch(0.79 0.075 82);
+        --brass: oklch(0.69 0.078 78);
+        --brass-deep: oklch(0.48 0.062 72);
+        --ink: oklch(0.22 0.02 40);
+        --muted: oklch(0.47 0.018 55);
+        --line: color-mix(in oklab, var(--brass-deep) 26%, transparent);
+        --shadow: color-mix(in oklab, var(--ink) 18%, transparent);
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body { min-height: 100%; }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top, rgba(255,255,255,0.75), transparent 30%),
+          linear-gradient(180deg, oklch(0.985 0.008 95) 0%, var(--bg) 44%, oklch(0.92 0.022 82) 100%);
+        font-family: "Noto Serif SC", serif;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: .2;
+        background-image:
+          linear-gradient(rgba(90, 73, 44, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(90, 73, 44, 0.04) 1px, transparent 1px);
+        background-size: 26px 26px;
+        mask-image: radial-gradient(circle at center, black 42%, transparent 88%);
+      }
+
+      .wrap {
+        width: min(92vw, 560px);
+        min-height: 100vh;
+        margin: 0 auto;
+        display: grid;
+        align-content: center;
+        gap: clamp(18px, 2.8vw, 28px);
+        padding: clamp(22px, 5vw, 44px) 0;
+      }
+
+      .frame {
+        position: relative;
+        padding: clamp(20px, 3.8vw, 28px);
+        border-radius: 34px;
+        background:
+          linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0.15)),
+          linear-gradient(180deg, oklch(0.76 0.05 82) 0%, oklch(0.67 0.052 76) 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,0.72),
+          inset 0 -18px 30px rgba(92, 61, 19, 0.12),
+          0 30px 70px var(--shadow);
+        overflow: hidden;
+      }
+
+      .frame::before,
+      .frame::after {
+        content: "";
+        position: absolute;
+        top: 32px;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, var(--brass-hi), var(--brass-deep));
+        box-shadow: inset 0 2px 5px rgba(255,255,255,.33), inset 0 -3px 5px rgba(0,0,0,.12);
+      }
+
+      .frame::before { left: -18px; }
+      .frame::after { right: -18px; }
+
+      .paper {
+        position: relative;
+        padding: clamp(22px, 4vw, 32px) clamp(18px, 4vw, 24px) clamp(18px, 3vw, 22px);
+        border-radius: 24px;
+        background:
+          linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,255,255,0.42)),
+          linear-gradient(180deg, var(--paper) 0%, oklch(0.955 0.012 87) 100%);
+        box-shadow:
+          inset 0 0 0 1px rgba(113, 88, 48, 0.12),
+          inset 0 16px 20px rgba(255,255,255,.55),
+          0 12px 30px rgba(54, 40, 17, 0.12);
+      }
+
+      .paper::before {
+        content: "般若波罗蜜多";
+        position: absolute;
+        top: 18px;
+        left: 22px;
+        font-size: 11px;
+        letter-spacing: .28em;
+        color: color-mix(in oklab, var(--muted) 78%, white);
+      }
+
+      .dial-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+
+      .kicker {
+        font-size: 11px;
+        letter-spacing: 0.38em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .title {
+        margin: 0;
+        font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+        font-size: clamp(26px, 5vw, 38px);
+        line-height: .9;
+        font-weight: 600;
+        letter-spacing: .03em;
+      }
+
+      .subtitle {
+        margin: 6px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .badge {
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255,255,255,0.55);
+        font-size: 11px;
+        letter-spacing: .16em;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .window-shell {
+        width: min(100%, 224px);
+        margin: 0 auto;
+        padding: 11px;
+        border-radius: 24px;
+        background: linear-gradient(180deg, var(--brass-hi), var(--brass-deep));
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,.45),
+          0 12px 24px rgba(52, 38, 14, 0.18);
+      }
+
+      .window {
+        position: relative;
+        height: 172px;
+        border-radius: 17px;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        background:
+          linear-gradient(180deg, rgba(35, 25, 9, 0.09), transparent 10%, transparent 90%, rgba(35, 25, 9, 0.1)),
+          linear-gradient(180deg, #fffdf7 0%, #f6f0e7 100%);
+        box-shadow:
+          inset 0 0 0 1px rgba(0,0,0,0.08),
+          inset 0 16px 22px rgba(255,255,255,.8);
+      }
+
+      .window::before,
+      .window::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 26px;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .window::before { top: 0; background: linear-gradient(180deg, rgba(36,27,18,.14), transparent); }
+      .window::after { bottom: 0; background: linear-gradient(0deg, rgba(36,27,18,.14), transparent); }
+
+      .window-mark {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 50%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(94,71,31,.22), transparent);
+        transform: translateY(-50%);
+        z-index: 2;
+      }
+
+      .glyph-reel {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: grid;
+        place-items: center;
+      }
+
+      .glyph {
+        position: absolute;
+        font-size: clamp(86px, 19vw, 106px);
+        line-height: 1;
+        font-weight: 600;
+        color: color-mix(in oklab, var(--ink) 92%, #3b2814);
+        text-shadow: 0 1px 0 rgba(255,255,255,0.38);
+        transform: translateY(0);
+        opacity: 1;
+        transition: transform 540ms cubic-bezier(.2,.86,.18,1), opacity 540ms ease;
+      }
+
+      .glyph.out { transform: translateY(-130%); opacity: 0; }
+      .glyph.in { transform: translateY(130%); opacity: 0; }
+      .glyph.in.play { transform: translateY(0); opacity: 1; }
+
+      .meta {
+        display: grid;
+        gap: 10px;
+        justify-items: center;
+        margin-top: 22px;
+        text-align: center;
+      }
+
+      .meta p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .counter {
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .sutra-line {
+        max-width: 28em;
+        margin: 0 auto;
+        color: color-mix(in oklab, var(--muted) 85%, var(--ink));
+        font-size: 14px;
+        line-height: 1.9;
+        text-align: center;
+      }
+
+      .controls {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      button {
+        appearance: none;
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 18px;
+        min-width: 110px;
+        font: inherit;
+        font-size: 14px;
+        color: #fffaf1;
+        background: linear-gradient(180deg, oklch(0.56 0.06 67), oklch(0.43 0.048 62));
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 10px 18px rgba(30,22,12,.16);
+        cursor: pointer;
+        transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 14px 22px rgba(30,22,12,.2);
+      }
+
+      button:active { transform: translateY(0); }
+
+      button.secondary {
+        color: var(--ink);
+        background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(242,235,221,0.96));
+        box-shadow: inset 0 0 0 1px rgba(93, 72, 37, 0.12), 0 10px 18px rgba(30,22,12,.09);
+      }
+
+      .footer-note {
+        text-align: center;
+        font-size: 12px;
+        letter-spacing: .12em;
+        color: color-mix(in oklab, var(--muted) 88%, white);
+        text-transform: uppercase;
+      }
+
+      @media (max-width: 520px) {
+        .dial-top {
+          align-items: start;
+          flex-direction: column;
+        }
+
+        .badge { white-space: normal; }
+        .window-shell { width: min(100%, 210px); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="frame">
+        <div class="paper">
+          <div class="dial-top">
+            <div>
+              <div class="kicker">Heart Sutra Bead</div>
+              <h1 class="title">心经念珠</h1>
+              <p class="subtitle">机械日历窗意象，每秒轮一字，默念亦可。</p>
+            </div>
+            <div class="badge">自动轮转 · 1 秒 / 字</div>
+          </div>
+
+          <div class="window-shell">
+            <div class="window" aria-live="polite">
+              <div class="window-mark"></div>
+              <div class="glyph-reel" id="reel"></div>
+            </div>
+          </div>
+
+          <div class="meta">
+            <p>静观一字，字字相续。</p>
+            <div class="counter" id="counter"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="controls">
+        <button id="toggleBtn" type="button">暂停</button>
+        <button id="nextBtn" class="secondary" type="button">下一字</button>
+      </div>
+
+      <div class="sutra-line" id="sutraLine"></div>
+      <div class="footer-note">般若波罗蜜多 · date window edition</div>
+    </main>
+
+    <script>
+      const text = '观自在菩萨行深般若波罗蜜多时照见五蕴皆空度一切苦厄舍利子色不异空空不异色色即是空空即是色受想行识亦复如是舍利子是诸法空相不生不灭不垢不净不增不减是故空中无色无受想行识无眼耳鼻舌身意无色声香味触法无眼界乃至无意识界无无明亦无无明尽乃至无老死亦无老死尽无苦集灭道无智亦无得以无所得故菩提萨埵依般若波罗蜜多故心无罣碍无罣碍故无有恐怖远离颠倒梦想究竟涅槃三世诸佛依般若波罗蜜多故得阿耨多罗三藐三菩提故知般若波罗蜜多是大神咒是大明咒是无上咒是无等等咒能除一切苦真实不虚故说般若波罗蜜多咒即说咒曰揭谛揭谛波罗揭谛波罗僧揭谛菩提萨婆诃';
+      const chars = [...text.replace(/\s+/g, '')];
+      const reel = document.getElementById('reel');
+      const counter = document.getElementById('counter');
+      const sutraLine = document.getElementById('sutraLine');
+      const toggleBtn = document.getElementById('toggleBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      let index = 0;
+      let timer = null;
+      let running = true;
+
+      function updateMeta() {
+        counter.textContent = `第 ${index + 1} / ${chars.length} 字`;
+        const start = Math.max(0, index - 7);
+        const end = Math.min(chars.length, index + 8);
+        const before = chars.slice(start, index).join('');
+        const current = chars[index];
+        const after = chars.slice(index + 1, end).join('');
+        sutraLine.innerHTML = `${before}<span style="color:var(--ink);font-weight:700">${current}</span>${after}`;
+      }
+
+      function mountInitial() {
+        const el = document.createElement('div');
+        el.className = 'glyph';
+        el.textContent = chars[index];
+        reel.appendChild(el);
+        updateMeta();
+      }
+
+      function nextGlyph() {
+        const current = reel.querySelector('.glyph:not(.out):not(.in)') || reel.querySelector('.glyph.play');
+        const nextIndex = (index + 1) % chars.length;
+        const incoming = document.createElement('div');
+        incoming.className = 'glyph in';
+        incoming.textContent = chars[nextIndex];
+        reel.appendChild(incoming);
+
+        requestAnimationFrame(() => {
+          if (current) current.classList.add('out');
+          incoming.classList.add('play');
+        });
+
+        setTimeout(() => {
+          current?.remove();
+          incoming.classList.remove('in', 'play');
+        }, 560);
+
+        index = nextIndex;
+        updateMeta();
+      }
+
+      function start() {
+        stop();
+        timer = setInterval(nextGlyph, 1000);
+        running = true;
+        toggleBtn.textContent = '暂停';
+      }
+
+      function stop() {
+        if (timer) clearInterval(timer);
+        timer = null;
+        running = false;
+        toggleBtn.textContent = '继续';
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        if (running) stop();
+        else start();
+      });
+
+      nextBtn.addEventListener('click', nextGlyph);
+
+      mountInitial();
+      start();
+    </script>
+  </body>
+</html>
